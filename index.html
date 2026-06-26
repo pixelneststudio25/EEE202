@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EEE 202 Study Guide — Lectures 3 & 4</title>
+<style>
+  /* ── TOKENS ─────────────────────────────────────────────── */
+  :root {
+    --navy:   #0B1F3A;
+    --deep:   #0E2A52;
+    --mid:    #1A3F6F;
+    --sky:    #2E6DB4;
+    --accent: #F5A623;
+    --green:  #27AE60;
+    --red:    #E74C3C;
+    --teal:   #1ABC9C;
+    --white:  #FFFFFF;
+    --off:    #EBF0F7;
+    --muted:  #7F93AB;
+    --text:   #D6E4F0;
+    --card:   rgba(255,255,255,0.04);
+    --radius: 12px;
+    --font-display: 'Georgia', 'Times New Roman', serif;
+    --font-body: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Courier New', monospace;
+  }
+
+  /* ── RESET ───────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--navy);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ────────────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 24px;
+    background: radial-gradient(ellipse at 50% 0%, #1A3F6F 0%, #0B1F3A 65%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(46,109,180,0.08) 60px),
+      repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(46,109,180,0.08) 60px);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 18px;
+    font-weight: 600;
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 6vw, 4.2rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.15;
+    max-width: 760px;
+    margin-bottom: 18px;
+  }
+
+  .hero h1 span { color: var(--accent); }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 560px;
+    margin-bottom: 40px;
+  }
+
+  .nav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .pill {
+    padding: 10px 22px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.06);
+    color: var(--white);
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.22s ease;
+    backdrop-filter: blur(6px);
+  }
+  .pill:hover, .pill.active {
+    background: var(--sky);
+    border-color: var(--sky);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(46,109,180,0.4);
+  }
+
+  /* ── LAYOUT ──────────────────────────────────────────────── */
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11,31,58,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    white-space: nowrap;
+    height: 52px;
+  }
+
+  .site-nav a {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    transition: all 0.18s;
+    flex-shrink: 0;
+  }
+  .site-nav a:hover { color: var(--white); background: rgba(255,255,255,0.07); }
+
+  .site-nav .brand {
+    font-weight: 700;
+    color: var(--accent);
+    margin-right: 12px;
+    font-size: 0.92rem;
+  }
+
+  main { max-width: 900px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* ── SECTION HEADERS ─────────────────────────────────────── */
+  .lec-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .lec3 { background: rgba(39,174,96,0.18); color: var(--green); border: 1px solid rgba(39,174,96,0.3); }
+  .lec4 { background: rgba(245,166,35,0.18); color: var(--accent); border: 1px solid rgba(245,166,35,0.3); }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+    color: var(--white);
+    margin-bottom: 8px;
+    line-height: 1.25;
+  }
+  .section-intro {
+    color: var(--muted);
+    font-size: 0.97rem;
+    margin-bottom: 32px;
+    max-width: 640px;
+  }
+
+  section { padding: 56px 0 24px; }
+
+  /* ── CARDS ───────────────────────────────────────────────── */
+  .card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius);
+    padding: 26px 28px;
+    margin-bottom: 20px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: rgba(46,109,180,0.5); }
+
+  .card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .icon-green { background: rgba(39,174,96,0.2); }
+  .icon-blue  { background: rgba(46,109,180,0.25); }
+  .icon-amber { background: rgba(245,166,35,0.2); }
+  .icon-teal  { background: rgba(26,188,156,0.2); }
+  .icon-red   { background: rgba(231,76,60,0.2); }
+
+  /* ── SYMBOL TABLE ────────────────────────────────────────── */
+  .sym-table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+  .sym-table th, .sym-table td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    font-size: 0.9rem;
+  }
+  .sym-table th {
+    color: var(--accent);
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .sym-table tr:last-child td { border-bottom: none; }
+  .sym { font-family: var(--font-mono); color: var(--teal); font-size: 1rem; }
+  .sym-table tr:hover td { background: rgba(255,255,255,0.03); }
+
+  /* ── FORMULA BOX ─────────────────────────────────────────── */
+  .formula {
+    background: rgba(26,188,156,0.08);
+    border: 1.5px solid rgba(26,188,156,0.3);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 16px 0;
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    color: var(--teal);
+    text-align: center;
+    letter-spacing: 0.04em;
+  }
+  .formula .label {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* ── REAL-WORLD BOX ──────────────────────────────────────── */
+  .realworld {
+    background: rgba(245,166,35,0.07);
+    border: 1px solid rgba(245,166,35,0.25);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 18px 22px;
+    margin: 20px 0;
+  }
+  .realworld .rw-head {
+    font-size: 0.76rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .realworld p { font-size: 0.94rem; color: #C8D8E8; line-height: 1.65; }
+
+  /* ── EXAMPLE BOX ─────────────────────────────────────────── */
+  .example-box {
+    background: rgba(46,109,180,0.08);
+    border: 1px solid rgba(46,109,180,0.25);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .example-box .ex-head {
+    font-size: 0.76rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sky);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  /* ── ACCORDION ───────────────────────────────────────────── */
+  .accordion { margin-bottom: 10px; }
+  .acc-btn {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius);
+    padding: 16px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    color: var(--white);
+    font-size: 0.97rem;
+    font-weight: 600;
+    text-align: left;
+    transition: background 0.18s, border-color 0.18s;
+  }
+  .acc-btn:hover { background: rgba(255,255,255,0.07); border-color: rgba(46,109,180,0.4); }
+  .acc-btn.open { border-color: rgba(46,109,180,0.5); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  .acc-arrow { transition: transform 0.25s; font-size: 1.1rem; color: var(--muted); }
+  .acc-btn.open .acc-arrow { transform: rotate(180deg); color: var(--sky); }
+  .acc-body {
+    display: none;
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(46,109,180,0.3);
+    border-top: none;
+    border-radius: 0 0 var(--radius) var(--radius);
+    padding: 20px 24px;
+    font-size: 0.94rem;
+    color: var(--text);
+    line-height: 1.72;
+  }
+  .acc-body.open { display: block; }
+
+  /* ── QUIZ ────────────────────────────────────────────────── */
+  .quiz-wrap { margin: 24px 0; }
+  .quiz-q { font-weight: 600; color: var(--white); margin-bottom: 14px; }
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-opt {
+    padding: 12px 18px;
+    border-radius: 9px;
+    border: 1.5px solid rgba(255,255,255,0.1);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    font-size: 0.93rem;
+    text-align: left;
+    transition: all 0.18s;
+  }
+  .quiz-opt:hover { border-color: var(--sky); background: rgba(46,109,180,0.12); }
+  .quiz-opt.correct { border-color: var(--green); background: rgba(39,174,96,0.15); color: #a8f0c6; }
+  .quiz-opt.wrong   { border-color: var(--red);   background: rgba(231,76,60,0.12);  color: #f0a0a0; }
+  .quiz-feedback {
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: 9px;
+    font-size: 0.9rem;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok  { background: rgba(39,174,96,0.12); color: #a8f0c6; border: 1px solid rgba(39,174,96,0.3); }
+  .quiz-feedback.bad { background: rgba(231,76,60,0.1);  color: #f0a0a0; border: 1px solid rgba(231,76,60,0.3); }
+  .quiz-reset { margin-top: 10px; padding: 8px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.15); background: transparent; color: var(--muted); cursor: pointer; font-size: 0.82rem; transition: all 0.18s; }
+  .quiz-reset:hover { color: var(--white); border-color: rgba(255,255,255,0.35); }
+
+  /* ── ANALOGY CARD ────────────────────────────────────────── */
+  .analogy {
+    background: rgba(26,63,111,0.45);
+    border: 1px solid rgba(46,109,180,0.3);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    margin: 20px 0;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+  }
+  .analogy-icon { font-size: 2rem; flex-shrink: 0; margin-top: 2px; }
+  .analogy-title { font-weight: 700; color: var(--sky); margin-bottom: 6px; font-size: 0.92rem; letter-spacing: 0.06em; text-transform: uppercase; }
+
+  /* ── COMPARISON TABLE ────────────────────────────────────── */
+  .comp-table { width: 100%; border-collapse: collapse; font-size: 0.87rem; margin: 16px 0; }
+  .comp-table th { background: rgba(46,109,180,0.2); color: var(--sky); padding: 10px 14px; text-align: left; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .comp-table td { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); vertical-align: top; }
+  .comp-table tr:last-child td { border-bottom: none; }
+  .comp-table tr:hover td { background: rgba(255,255,255,0.03); }
+  .comp-table td:first-child { color: var(--accent); font-weight: 600; }
+
+  /* ── POWER TRIANGLE VIZ ──────────────────────────────────── */
+  .triangle-viz {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  svg text { font-family: var(--font-mono); }
+
+  /* ── MISC ────────────────────────────────────────────────── */
+  p + p { margin-top: 10px; }
+  ul, ol { padding-left: 22px; }
+  li { margin-bottom: 6px; font-size: 0.95rem; }
+  strong { color: var(--white); }
+  .highlight { color: var(--accent); font-weight: 600; }
+  .teal { color: var(--teal); }
+  .muted { color: var(--muted); font-size: 0.88rem; }
+  hr { border: none; border-top: 1px solid rgba(255,255,255,0.07); margin: 28px 0; }
+
+  .divider {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 12px 0;
+    position: relative;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 35%;
+    height: 1px;
+    background: rgba(255,255,255,0.07);
+  }
+  .divider::before { left: 0; }
+  .divider::after  { right: 0; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ── PROGRESS SIDEBAR ────────────────────────────────────── */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--sky), var(--accent));
+    z-index: 200;
+    width: 0%;
+    transition: width 0.1s;
+  }
+
+  /* ── SCROLL FADE ─────────────────────────────────────────── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  /* ── FOOTER ──────────────────────────────────────────────── */
+  footer {
+    text-align: center;
+    padding: 40px 24px;
+    color: var(--muted);
+    font-size: 0.84rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  footer a { color: var(--sky); text-decoration: none; }
+
+  /* ── INTERACTIVE CALC ────────────────────────────────────── */
+  .calc-wrap { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; }
+  .calc-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .calc-row label { font-size: 0.85rem; color: var(--muted); width: 220px; flex-shrink: 0; }
+  .calc-input {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.06);
+    color: var(--white);
+    font-size: 0.92rem;
+    width: 120px;
+    font-family: var(--font-mono);
+  }
+  .calc-input:focus { outline: none; border-color: var(--sky); }
+  .calc-btn {
+    padding: 10px 24px;
+    border-radius: 999px;
+    border: none;
+    background: var(--sky);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .calc-btn:hover { background: #3a82d4; transform: translateY(-1px); }
+  .calc-result {
+    background: rgba(26,188,156,0.08);
+    border: 1px solid rgba(26,188,156,0.25);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    color: var(--teal);
+    display: none;
+  }
+  .calc-result.show { display: block; }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- ══════════════════════ HERO ══════════════════════════════ -->
+<div class="hero" id="top">
+  <p class="hero-eyebrow">EEE 202 · Federal University of Technology, Minna</p>
+  <h1>Your Complete Study Guide for <span>Electrical Machines</span></h1>
+  <p class="hero-sub">Lectures 3 &amp; 4 — simplified, explained from scratch with real-world examples and interactive practice.</p>
+  <div class="nav-pills">
+    <a href="#symbols" class="pill">📐 Symbols</a>
+    <a href="#lec3"    class="pill">⚡ Lec 3: 3-Phase Power</a>
+    <a href="#lec4"    class="pill">🔄 Lec 4: Alternators</a>
+    <a href="#quiz"    class="pill">🧠 Self-Test Quiz</a>
+  </div>
+</div>
+
+<!-- ══════════════════════ STICKY NAV ═════════════════════════ -->
+<nav class="site-nav">
+  <span class="brand">EEE 202</span>
+  <a href="#symbols">Symbols</a>
+  <a href="#lec3-power">3-Phase Power</a>
+  <a href="#lec3-circuit">Circuit Analysis</a>
+  <a href="#lec3-pf">Power Factor</a>
+  <a href="#lec4-construction">Alternator Build</a>
+  <a href="#lec4-emf">EMF &amp; Frequency</a>
+  <a href="#lec4-vr">Voltage Regulation</a>
+  <a href="#quiz">Quiz</a>
+</nav>
+
+<main>
+
+<!-- ══════════════════════ SYMBOLS ════════════════════════════ -->
+<section id="symbols" class="fade-in">
+  <div class="lec-badge lec3">Reference</div>
+  <h2 class="section-title">Symbol &amp; Variable Dictionary</h2>
+  <p class="section-intro">Every symbol used across both lectures — know these and every formula becomes readable.</p>
+
+  <div class="card">
+    <div class="card-title"><span class="card-icon icon-green">📋</span>Electrical Power Symbols (Lecture 3)</div>
+    <table class="sym-table">
+      <tr><th>Symbol</th><th>Name</th><th>Unit</th><th>Plain-English Meaning</th></tr>
+      <tr><td class="sym">P</td><td>Real (Active) Power</td><td>W (Watts)</td><td>The power that actually does useful work — turns motors, heats elements, lights bulbs.</td></tr>
+      <tr><td class="sym">Q</td><td>Reactive Power</td><td>VAR</td><td>Power that sloshes back and forth in coils &amp; capacitors. Does no work but clogs up cables.</td></tr>
+      <tr><td class="sym">S</td><td>Apparent Power</td><td>VA</td><td>The total power the supply must provide. Think of it as the "size" the supply has to be.</td></tr>
+      <tr><td class="sym">φ (phi)</td><td>Phase Angle</td><td>Degrees (°)</td><td>The time-shift between voltage and current waveforms.</td></tr>
+      <tr><td class="sym">cos φ</td><td>Power Factor (PF)</td><td>Unitless (0–1)</td><td>How efficiently you are using the electricity. 1 = perfect; 0.5 = wasteful.</td></tr>
+      <tr><td class="sym">V<sub>L</sub></td><td>Line Voltage</td><td>V (Volts)</td><td>Voltage measured between any two of the three supply lines (e.g., 415 V).</td></tr>
+      <tr><td class="sym">V<sub>ph</sub></td><td>Phase Voltage</td><td>V (Volts)</td><td>Voltage across a single load element (= V<sub>L</sub>/√3 for star; = V<sub>L</sub> for delta).</td></tr>
+      <tr><td class="sym">I<sub>L</sub></td><td>Line Current</td><td>A (Amperes)</td><td>Current flowing in the main supply cables.</td></tr>
+      <tr><td class="sym">I<sub>ph</sub></td><td>Phase Current</td><td>A (Amperes)</td><td>Current through each individual load element.</td></tr>
+      <tr><td class="sym">Z</td><td>Impedance</td><td>Ω (Ohms)</td><td>The total "resistance" of a circuit to AC current — includes both resistance and reactance.</td></tr>
+      <tr><td class="sym">R</td><td>Resistance</td><td>Ω</td><td>Opposition to current that produces heat. Real part of impedance.</td></tr>
+      <tr><td class="sym">X</td><td>Reactance</td><td>Ω</td><td>Opposition from coils (X<sub>L</sub>) or capacitors (X<sub>C</sub>). Imaginary part of impedance.</td></tr>
+      <tr><td class="sym">Q<sub>C</sub></td><td>Capacitor Reactive Power</td><td>VAR</td><td>The reactive power supplied by a capacitor bank to cancel out inductive Q.</td></tr>
+      <tr><td class="sym">ω (omega)</td><td>Angular Frequency</td><td>rad/s</td><td>= 2πf. How fast the AC wave rotates in math terms.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="card-icon icon-amber">⚙️</span>Alternator Symbols (Lecture 4)</div>
+    <table class="sym-table">
+      <tr><th>Symbol</th><th>Name</th><th>Unit</th><th>Plain-English Meaning</th></tr>
+      <tr><td class="sym">f</td><td>Frequency</td><td>Hz</td><td>How many AC cycles per second (50 Hz in Nigeria/UK, 60 Hz in USA).</td></tr>
+      <tr><td class="sym">N</td><td>Rotor Speed</td><td>rpm</td><td>How fast the rotor (spinning part) turns per minute.</td></tr>
+      <tr><td class="sym">P</td><td>Number of Poles</td><td>Unitless</td><td>Number of magnetic poles on the rotor. Must be even (N/S pairs).</td></tr>
+      <tr><td class="sym">E<sub>ph</sub></td><td>Phase EMF</td><td>V</td><td>Voltage generated in one phase winding of the alternator.</td></tr>
+      <tr><td class="sym">E<sub>0</sub></td><td>No-load EMF</td><td>V</td><td>The terminal voltage when no load is connected — the alternator at idle.</td></tr>
+      <tr><td class="sym">V</td><td>Full-load Terminal Voltage</td><td>V</td><td>The terminal voltage when delivering rated current to a load.</td></tr>
+      <tr><td class="sym">K<sub>w</sub></td><td>Winding Factor</td><td>Unitless (0–1)</td><td>Accounts for the fact that coil slots are distributed, not concentrated. Typically 0.92–0.97.</td></tr>
+      <tr><td class="sym">K<sub>d</sub></td><td>Distribution Factor</td><td>Unitless</td><td>Effect of spreading coils across multiple slots.</td></tr>
+      <tr><td class="sym">K<sub>p</sub></td><td>Pitch Factor</td><td>Unitless</td><td>Effect of shortening the coil span below a full pole pitch.</td></tr>
+      <tr><td class="sym">N<sub>ph</sub></td><td>Series Turns per Phase</td><td>Unitless</td><td>Number of wire turns in one phase of the stator winding.</td></tr>
+      <tr><td class="sym">Φ (Phi)</td><td>Flux per Pole</td><td>Wb (Webers)</td><td>The magnetic flux produced by one rotor pole. Controls how much EMF is generated.</td></tr>
+      <tr><td class="sym">I<sub>f</sub></td><td>Field Current</td><td>A</td><td>The DC current fed into the rotor winding to create the magnetic field.</td></tr>
+      <tr><td class="sym">I<sub>a</sub></td><td>Armature Current</td><td>A</td><td>The AC load current flowing in the stator winding.</td></tr>
+      <tr><td class="sym">R<sub>a</sub></td><td>Armature Resistance</td><td>Ω</td><td>Small resistance of the stator coil wire. Causes a small voltage drop.</td></tr>
+      <tr><td class="sym">X<sub>s</sub></td><td>Synchronous Reactance</td><td>Ω</td><td>The main reactance of the armature winding. Causes larger voltage drop under load.</td></tr>
+      <tr><td class="sym">Z<sub>s</sub></td><td>Synchronous Impedance</td><td>Ω</td><td>= R<sub>a</sub> + jX<sub>s</sub>. The total impedance of one phase.</td></tr>
+      <tr><td class="sym">I<sub>sc</sub></td><td>Short-Circuit Current</td><td>A</td><td>Armature current measured during the short-circuit test (SCC).</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════════════ LECTURE 3 ══════════════════════════ -->
+<section id="lec3" class="fade-in">
+  <div class="lec-badge lec3">Lecture 3</div>
+  <h2 class="section-title">Three-Phase Power &amp; Power Factor</h2>
+  <p class="section-intro">Everything your campus power system does — understood from first principles.</p>
+</section>
+
+<!-- 3.1 Real Reactive Apparent -->
+<section id="lec3-power" class="fade-in">
+
+  <div class="analogy">
+    <div class="analogy-icon">🧲</div>
+    <div>
+      <div class="analogy-title">The Rope Analogy</div>
+      <p>Imagine pulling a heavy box along the ground with a rope held at an angle. The <strong>horizontal part</strong> of your pull actually moves the box — that is <strong>Real Power (P)</strong>. The <strong>upward part</strong> does nothing useful — that is <strong>Reactive Power (Q)</strong>. The total pull in the rope is bigger than either alone — that is <strong>Apparent Power (S)</strong>. The angle of the rope is the <strong>phase angle φ</strong>. A steeper rope = worse power factor.</p>
+    </div>
+  </div>
+
+  <div class="card fade-in">
+    <div class="card-title"><span class="card-icon icon-green">⚡</span>Real Power P — The Useful Part</div>
+    <p><strong>Real Power (P)</strong> is the electricity that actually <em>does something</em> — it heats a kettle, spins a motor shaft, or lights a lamp. It is measured in <strong>Watts (W)</strong>.</p>
+    <div class="formula"><span class="label">For a sin                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
